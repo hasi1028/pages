@@ -6,20 +6,24 @@ import GameObject from './GameObject.js';
 export class GameEnvBackground extends GameObject {
     constructor(data = null, gameEnv = null) {
         super(gameEnv);
-        if (data.src) {
+        
+        // Use provided data.src if passed, otherwise default to your image URL
+        const imageSrc = (data && data.src) 
+            ? data.src 
+            : 'https://tse3.mm.bing.net/th/id/OIP.CRdYDWvhlw7svGr-ADPm-gHaI2?r=0&rs=1&pid=ImgDetMain&o=7&rm=3';
+
+        if (imageSrc) {
             this.image = new Image();
-            this.image.src = data.src;
+            this.image.src = imageSrc;
         } else {
             this.image = null;
         }
     }
 
-    
     update() {
         this.draw();
     }
 
-    
     draw() {
         const ctx = this.gameEnv.ctx;
         const width = this.gameEnv.innerWidth;
